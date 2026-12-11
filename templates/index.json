@@ -13,7 +13,7 @@
       "type": "al-hero",
       "settings": {
         "image": "shopify://shop_images/After.png",
-        "tag": "Holiday edit · 30% off",
+        "tag": "",
         "line_1": "move",
         "line_2": "with",
         "accent": "intention",
@@ -74,25 +74,25 @@
         "c1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/After.png",
-            "label": "Clean surface",
-            "position": "transform:scale(1.9);transform-origin:20% 70%;"
+            "image": "shopify://shop_images/64A8343.jpg",
+            "label": "the femme fatale",
+            "link": "shopify://products/the-femme-fatale"
           }
         },
         "c2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Before.png",
-            "label": "Before / after",
-            "position": "transform:scale(1);"
+            "image": "shopify://shop_images/64A8266.jpg",
+            "label": "the mocha muse",
+            "link": "shopify://products/the-mocha-muse"
           }
         },
         "c3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/After.png",
-            "label": "Rolls in seconds",
-            "position": "transform:scale(1.9);transform-origin:85% 60%;"
+            "image": "shopify://shop_images/64A8322.jpg",
+            "label": "the earthy soul",
+            "link": "shopify://products/the-earthy-soul"
           }
         }
       },
@@ -101,7 +101,9 @@
         "c2",
         "c3"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "in the studio"
+      }
     },
     "al_tabs": {
       "type": "al-product-tabs",
@@ -254,18 +256,13 @@
         "remove_horizontal_spacing": false
       }
     },
-    "newsletter": {
-      "type": "newsletter",
+    "al_news": {
+      "type": "al-newsletter",
       "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "image_size": "auto",
-        "subheading": "Newsletter",
-        "title": "Stay aligned with us.",
-        "content": "<p>Subscribe to receive updates on new collections, exclusive launches, and where to find our mats next.</p>",
-        "button_text": "Subscribe",
-        "overlay_color": "#000000",
-        "overlay_opacity": 0
+        "heading": "stay aligned.",
+        "text": "New colours, limited drops and studio pop-ups. First to know, always.",
+        "button_text": "Join the list",
+        "success": "You're on the list."
       }
     }
   },
@@ -277,6 +274,6 @@
     "al_tabs",
     "al_cols",
     "176867853869dc9e83",
-    "newsletter"
+    "al_news"
   ]
 }

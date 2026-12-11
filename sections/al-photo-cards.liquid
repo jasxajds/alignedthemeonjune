@@ -1,17 +1,21 @@
 {{ 'aligned-home.css' | asset_url | stylesheet_tag }}
-<div class="al al-cards">
-{%- for block in section.blocks -%}
-  <div class="al-card" {{ block.shopify_attributes }}>
-    {%- if block.settings.image -%}{{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', style: block.settings.position }}{%- endif -%}
-    {%- if block.settings.label != blank -%}<span class="al-label">{{ block.settings.label }}</span>{%- endif -%}
+<div class="al al-cards2">
+  {%- if section.settings.heading != blank -%}<h2 class="al-cards2__h">{{ section.settings.heading }}</h2>{%- endif -%}
+  <div class="al-cards2__row">
+  {%- for block in section.blocks -%}
+    <a class="al-card2" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+      {%- if block.settings.image -%}{{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(max-width: 749px) 80vw, 33vw', widths: '500,750,1000', alt: block.settings.label }}{%- endif -%}
+      {%- if block.settings.label != blank -%}<span class="al-label">{{ block.settings.label }}</span>{%- endif -%}
+    </a>
+  {%- endfor -%}
   </div>
-{%- endfor -%}
 </div>
 {% schema %}
-{"name":"Aligned photo cards","max_blocks":3,
-"blocks":[{"type":"card","name":"Card","settings":[
+{"name":"Aligned studio photos","max_blocks":4,
+"settings":[{"type":"text","id":"heading","label":"Heading","default":"in the studio"}],
+"blocks":[{"type":"card","name":"Photo","settings":[
 {"type":"image_picker","id":"image","label":"Image"},
-{"type":"text","id":"label","label":"Label","default":"Clean surface"},
-{"type":"select","id":"position","label":"Image focus","default":"transform:scale(1);","options":[{"value":"transform:scale(1);","label":"Whole photo"},{"value":"transform:scale(1.9);transform-origin:20% 70%;","label":"Zoom left"},{"value":"transform:scale(1.9);transform-origin:50% 40%;","label":"Zoom centre"},{"value":"transform:scale(1.9);transform-origin:85% 60%;","label":"Zoom right"}]}]}],
-"presets":[{"name":"Aligned photo cards"}]}
+{"type":"text","id":"label","label":"Label"},
+{"type":"url","id":"link","label":"Link"}]}],
+"presets":[{"name":"Aligned studio photos"}]}
 {% endschema %}

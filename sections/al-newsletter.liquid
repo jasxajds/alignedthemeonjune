@@ -1,0 +1,24 @@
+{{ 'aligned-home.css' | asset_url | stylesheet_tag }}
+<div class="al al-news">
+  <h2 class="al-news__h">{{ section.settings.heading }}</h2>
+  {%- if section.settings.text != blank -%}<p class="al-news__p">{{ section.settings.text }}</p>{%- endif -%}
+  {%- form 'customer', class: 'al-news__form', id: 'al-news-form' -%}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    {%- if form.posted_successfully? -%}
+      <p class="al-label al-news__ok">{{ section.settings.success }}</p>
+    {%- else -%}
+      <label class="al-visually-hidden" for="al-news-email">Email</label>
+      <input id="al-news-email" type="email" name="contact[email]" required autocomplete="email" placeholder="your email" class="al-news__in">
+      <button type="submit" class="al-pill al-news__btn">{{ section.settings.button_text }}</button>
+      {%- if form.errors -%}<p class="al-news__err">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+    {%- endif -%}
+  {%- endform -%}
+</div>
+{% schema %}
+{"name":"Aligned newsletter","settings":[
+{"type":"text","id":"heading","label":"Heading","default":"stay aligned."},
+{"type":"text","id":"text","label":"Text","default":"New colours, limited drops and studio pop-ups. First to know, always."},
+{"type":"text","id":"button_text","label":"Button text","default":"Join the list"},
+{"type":"text","id":"success","label":"Success message","default":"You're on the list."}],
+"presets":[{"name":"Aligned newsletter"}]}
+{% endschema %}

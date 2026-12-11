@@ -14,12 +14,6 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
-        "message-1": {
-          "type": "message",
-          "settings": {
-            "text": "<strong>ENJOY 30% OFF ALL MATS · THE HOLIDAY EDIT</strong>"
-          }
-        },
         "message_Fe7y3L": {
           "type": "message",
           "settings": {
@@ -28,7 +22,6 @@
         }
       },
       "block_order": [
-        "message-1",
         "message_Fe7y3L"
       ],
       "settings": {
