@@ -23,6 +23,9 @@
     },
     "al_spreads": {
       "type": "al-spreads",
+      "settings": {
+        "button_text": "Add to bag"
+      },
       "blocks": {
         "s1": {
           "type": "spread",
@@ -50,16 +53,63 @@
             "bg": "#5E624E",
             "fg": "#F7F6F4"
           }
+        },
+        "s4": {
+          "type": "spread",
+          "settings": {
+            "product": "the-boss-girl",
+            "number": "No.004",
+            "bg": "#1C1A1A",
+            "fg": "#F7F6F4"
+          }
+        },
+        "s5": {
+          "type": "spread",
+          "settings": {
+            "product": "the-barbie-girl",
+            "number": "No.005",
+            "bg": "#E7A3B8",
+            "fg": "#171313"
+          }
+        },
+        "s6": {
+          "type": "spread",
+          "settings": {
+            "product": "the-ocean-babe",
+            "number": "No.006",
+            "bg": "#8FB7DA",
+            "fg": "#171313"
+          }
+        },
+        "s7": {
+          "type": "spread",
+          "settings": {
+            "product": "the-trendsetter",
+            "number": "No.007",
+            "bg": "#E4DED4",
+            "fg": "#171313"
+          }
+        },
+        "s8": {
+          "type": "spread",
+          "settings": {
+            "product": "the-lebanese-girl",
+            "number": "No.008",
+            "bg": "#2F6E5E",
+            "fg": "#F7F6F4"
+          }
         }
       },
       "block_order": [
         "s1",
         "s2",
-        "s3"
-      ],
-      "settings": {
-        "button_text": "Add to bag"
-      }
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ]
     },
     "al_slogan": {
       "type": "al-slogan",
@@ -70,6 +120,9 @@
     },
     "al_cards": {
       "type": "al-photo-cards",
+      "settings": {
+        "heading": "in the studio"
+      },
       "blocks": {
         "c1": {
           "type": "card",
@@ -100,52 +153,22 @@
         "c1",
         "c2",
         "c3"
-      ],
-      "settings": {
-        "heading": "in the studio"
-      }
-    },
-    "al_tabs": {
-      "type": "al-product-tabs",
-      "blocks": {
-        "t1": {
-          "type": "tab",
-          "settings": {
-            "collection": "volume-1",
-            "label": "Volume 1"
-          }
-        },
-        "t2": {
-          "type": "tab",
-          "settings": {
-            "collection": "the-basics-1",
-            "label": "The Basics"
-          }
-        },
-        "t3": {
-          "type": "tab",
-          "settings": {
-            "collection": "limited-edition",
-            "label": "Limited Edition"
-          }
-        }
-      },
-      "block_order": [
-        "t1",
-        "t2",
-        "t3"
-      ],
-      "settings": {}
+      ]
     },
     "al_cols": {
       "type": "al-collections",
+      "settings": {
+        "heading": "Shop the collections",
+        "link_text": "Shop now"
+      },
       "blocks": {
         "k1": {
           "type": "collection",
           "settings": {
             "collection": "the-basics-1",
             "image": "shopify://shop_images/plain_colors1767027845.webp",
-            "title": "The Basics"
+            "title": "The Basics",
+            "show_mats": true
           }
         },
         "k2": {
@@ -153,7 +176,8 @@
           "settings": {
             "collection": "volume-1",
             "image": "shopify://shop_images/patterns1767027848.webp",
-            "title": "Volume 1"
+            "title": "Volume 1",
+            "show_mats": true
           }
         },
         "k3": {
@@ -161,7 +185,8 @@
           "settings": {
             "collection": "limited-edition",
             "image": "shopify://shop_images/lebanese1767027851.webp",
-            "title": "Limited Edition"
+            "title": "Limited Edition",
+            "show_mats": true
           }
         }
       },
@@ -169,11 +194,7 @@
         "k1",
         "k2",
         "k3"
-      ],
-      "settings": {
-        "heading": "Shop the collections",
-        "link_text": "Shop now"
-      }
+      ]
     },
     "176867853869dc9e83": {
       "type": "apps",
@@ -271,7 +292,6 @@
     "al_spreads",
     "al_slogan",
     "al_cards",
-    "al_tabs",
     "al_cols",
     "176867853869dc9e83",
     "al_news"

@@ -4,8 +4,12 @@
   <div class="al-cols__grid">
   {%- for block in section.blocks -%}
     {%- assign c = block.settings.collection -%}
-    <a class="al-col" href="{{ c.url | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
-      {%- if block.settings.image -%}{{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: block.settings.title }}{%- endif -%}
+    <a class="al-col{% if block.settings.show_mats and c != blank %} al-col--fan{% endif %}" href="{{ c.url | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+      {%- if block.settings.show_mats and c != blank -%}
+        <span class="al-fan">{%- for p in c.products limit: 3 -%}{{ p.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: p.title }}{%- endfor -%}</span>
+      {%- elsif block.settings.image -%}
+        {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: block.settings.title }}
+      {%- endif -%}
       <span class="al-col__t">{{ block.settings.title | default: c.title }}</span>
       <span class="al-label">{{ section.settings.link_text }}</span>
     </a>
@@ -19,7 +23,8 @@
 "max_blocks":3,
 "blocks":[{"type":"collection","name":"Collection","settings":[
 {"type":"collection","id":"collection","label":"Collection"},
-{"type":"image_picker","id":"image","label":"Image"},
+{"type":"checkbox","id":"show_mats","label":"Show the collection's mats","default":true},
+{"type":"image_picker","id":"image","label":"Image (used when mats are hidden)"},
 {"type":"text","id":"title","label":"Title"}]}],
 "presets":[{"name":"Aligned collections"}]}
 {% endschema %}
