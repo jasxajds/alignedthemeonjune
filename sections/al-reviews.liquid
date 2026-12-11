@@ -1,0 +1,38 @@
+{{ 'aligned-home.css' | asset_url | stylesheet_tag }}
+{%- assign total = 0 -%}
+{%- for p in collections.all.products -%}{%- assign n = p.metafields.loox.num_reviews.value | default: 0 -%}{%- assign total = total | plus: n -%}{%- endfor -%}
+<div class="al al-rev">
+  <div class="al-rev__top">
+    <h2 class="al-rev__h">{{ section.settings.heading }}</h2>
+    <p class="al-rev__score"><span aria-hidden="true">★★★★★</span> 5.0 · {{ total }} reviews</p>
+  </div>
+  <div class="al-rev__row">
+  {%- assign shown = 0 -%}
+  {%- for p in collections.all.products -%}
+    {%- assign raw = p.metafields.loox.reviews.value -%}
+    {%- if raw != blank -%}
+      {%- assign parts = raw | split: '<div class="review">' -%}
+      {%- for part in parts offset: 1 limit: section.settings.per_mat -%}
+        {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
+        {%- assign name = part | split: '<div class="name">' | last | split: '</div>' | first | strip -%}
+        {%- assign text = part | split: '<div class="review_text">' | last | split: '</div>' | first | strip_html | strip -%}
+        {%- if text != blank -%}
+        <figure class="al-rev__card">
+          <span class="al-rev__stars" aria-label="5 out of 5 stars">★★★★★</span>
+          <blockquote>“{{ text | escape }}”</blockquote>
+          <figcaption><b>{{ name | escape }}</b><a href="{{ p.url }}">{{ p.title }}</a></figcaption>
+        </figure>
+        {%- assign shown = shown | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{"name":"Aligned reviews","settings":[
+{"type":"text","id":"heading","label":"Heading","default":"what she said."},
+{"type":"range","id":"limit","label":"Reviews shown","min":3,"max":24,"step":1,"default":12},
+{"type":"range","id":"per_mat","label":"Reviews per mat","min":1,"max":5,"step":1,"default":2}],
+"presets":[{"name":"Aligned reviews"}]}
+{% endschema %}

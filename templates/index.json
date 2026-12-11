@@ -118,43 +118,6 @@
         "part_2": "YOUR pace."
       }
     },
-    "al_cards": {
-      "type": "al-photo-cards",
-      "settings": {
-        "heading": "in the studio"
-      },
-      "blocks": {
-        "c1": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/64A8343.jpg",
-            "label": "the femme fatale",
-            "link": "shopify://products/the-femme-fatale"
-          }
-        },
-        "c2": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/64A8266.jpg",
-            "label": "the mocha muse",
-            "link": "shopify://products/the-mocha-muse"
-          }
-        },
-        "c3": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/64A8322.jpg",
-            "label": "the earthy soul",
-            "link": "shopify://products/the-earthy-soul"
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3"
-      ]
-    },
     "al_cols": {
       "type": "al-collections",
       "settings": {
@@ -196,87 +159,6 @@
         "k3"
       ]
     },
-    "176867853869dc9e83": {
-      "type": "apps",
-      "blocks": {
-        "loox_reviews_loox_trust_badge_DyBcEF": {
-          "type": "shopify://apps/loox-reviews/blocks/loox-trust-badge/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
-          "settings": {
-            "layout": "horizontal",
-            "alignment": "center",
-            "scheme-type": "default",
-            "review-title": "reviews",
-            "rating-icon": true,
-            "average-rating": true,
-            "loox-branding": true,
-            "review-count": true,
-            "open-reviews": true,
-            "show-border": true,
-            "border-radius": 8,
-            "font-size": 20,
-            "background-color": "",
-            "secondary-background-color": "",
-            "text-color": "",
-            "rating-icon-color": "",
-            "border-color": ""
-          }
-        },
-        "loox_reviews_loox_gallery_carousel_section_KntWAL": {
-          "type": "shopify://apps/loox-reviews/blocks/loox-gallery-carousel-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
-          "settings": {
-            "maxWidth": 1100,
-            "borderRadius": 60,
-            "itemsPerView": 4,
-            "mobileItemsPerView": 1,
-            "imageRatio": "1",
-            "reviewerNameColor": "#ffffff",
-            "starsColor": "#ffffff",
-            "arrows_backgroundColor": "#ffffff",
-            "arrows_iconColor": "#9a9a9a",
-            "shadow": "none",
-            "border_active": false,
-            "border_width": 2,
-            "border_color": "#000000",
-            "productIds": ""
-          }
-        },
-        "loox_reviews_loox_card_carousel_section_zWMMgq": {
-          "type": "shopify://apps/loox-reviews/blocks/loox-card-carousel-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
-          "disabled": true,
-          "settings": {
-            "maxWidth": 750,
-            "borderRadius": 8,
-            "itemsPerView": 4,
-            "mobileItemsPerView": 1,
-            "maxNumberOfCharacters": 100,
-            "imageRatio": "0.72",
-            "reviewerNameColor": "#1c1c1c",
-            "textColor": "#000000",
-            "itemBackgroundColor": "#efefef",
-            "starsColor": "",
-            "starsBackgroundColor": "#efefef",
-            "arrows_backgroundColor": "#ffffff",
-            "arrows_iconColor": "#9a9a9a",
-            "shadow": "basic",
-            "border_active": false,
-            "border_width": 2,
-            "border_color": "#000000",
-            "productIds": ""
-          }
-        }
-      },
-      "block_order": [
-        "loox_reviews_loox_trust_badge_DyBcEF",
-        "loox_reviews_loox_gallery_carousel_section_KntWAL",
-        "loox_reviews_loox_card_carousel_section_zWMMgq"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "remove_vertical_spacing": false,
-        "remove_horizontal_spacing": false
-      }
-    },
     "al_news": {
       "type": "al-newsletter",
       "settings": {
@@ -285,15 +167,21 @@
         "button_text": "Join the list",
         "success": "You're on the list."
       }
+    },
+    "al_reviews": {
+      "type": "al-reviews",
+      "settings": {
+        "heading": "what she said.",
+        "limit": 12
+      }
     }
   },
   "order": [
     "al_hero",
     "al_spreads",
     "al_slogan",
-    "al_cards",
+    "al_reviews",
     "al_cols",
-    "176867853869dc9e83",
     "al_news"
   ]
 }
