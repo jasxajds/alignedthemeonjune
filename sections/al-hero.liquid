@@ -1,6 +1,11 @@
 {{ 'aligned-home.css' | asset_url | stylesheet_tag }}
 <section class="al al-hero">
   {%- if section.settings.image -%}{{ section.settings.image | image_url: width: 2400 | image_tag: class: 'al-hero__img', loading: 'eager', sizes: '100vw', widths: '750,1100,1500,2000,2400' }}{%- endif -%}
+  {%- if section.settings.video -%}
+    {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'al-hero__img al-hero__vid', image_size: '1200x' }}
+  {%- elsif section.settings.video_url != blank -%}
+    <video class="al-hero__img al-hero__vid" src="{{ section.settings.video_url }}" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  {%- endif -%}
   {%- if section.settings.tag != blank -%}<span class="al-label al-hero__tag">{{ section.settings.tag }}</span>{%- endif -%}
   <div class="al-hero__in">
     <h1 class="al-hero__h">{{ section.settings.line_1 }}<br>{{ section.settings.line_2 }} <em>{{ section.settings.accent }}</em></h1>
@@ -9,8 +14,10 @@
 </section>
 {% schema %}
 {"name":"Aligned hero","settings":[
-{"type":"image_picker","id":"image","label":"Image"},
-{"type":"text","id":"tag","label":"Corner tag","default":"Holiday edit · 30% off"},
+{"type":"image_picker","id":"image","label":"Image (shown until the video loads)"},
+{"type":"video","id":"video","label":"Background video"},
+{"type":"url","id":"video_url","label":"Or video file link (.mp4)"},
+{"type":"text","id":"tag","label":"Corner tag"},
 {"type":"text","id":"line_1","label":"Heading line 1","default":"move"},
 {"type":"text","id":"line_2","label":"Heading line 2","default":"with"},
 {"type":"text","id":"accent","label":"Highlighted word","default":"intention"},

@@ -100,3 +100,4 @@
 .al-rev__card figcaption{display:flex;flex-direction:column;gap:3px;font:500 14px Inter,sans-serif}
 .al-rev__card figcaption a{color:#6b6460;text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 @media (max-width:749px){.al-rev__row{grid-auto-columns:78%}}
+.al-hero__vid{object-fit:cover}.al-hero__vid video,.al-hero video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
