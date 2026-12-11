@@ -1,0 +1,8 @@
+{{ 'aligned-home.css' | asset_url | stylesheet_tag }}
+<div class="al al-slogan"><p><b>{{ section.settings.part_1 }}</b> <span>{{ section.settings.part_2 }}</span></p></div>
+{% schema %}
+{"name":"Aligned slogan","settings":[
+{"type":"text","id":"part_1","label":"First part","default":"YOUR space,"},
+{"type":"text","id":"part_2","label":"Second part (accent colour)","default":"YOUR pace."}],
+"presets":[{"name":"Aligned slogan"}]}
+{% endschema %}

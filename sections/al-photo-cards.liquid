@@ -1,0 +1,17 @@
+{{ 'aligned-home.css' | asset_url | stylesheet_tag }}
+<div class="al al-cards">
+{%- for block in section.blocks -%}
+  <div class="al-card" {{ block.shopify_attributes }}>
+    {%- if block.settings.image -%}{{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', style: block.settings.position }}{%- endif -%}
+    {%- if block.settings.label != blank -%}<span class="al-label">{{ block.settings.label }}</span>{%- endif -%}
+  </div>
+{%- endfor -%}
+</div>
+{% schema %}
+{"name":"Aligned photo cards","max_blocks":3,
+"blocks":[{"type":"card","name":"Card","settings":[
+{"type":"image_picker","id":"image","label":"Image"},
+{"type":"text","id":"label","label":"Label","default":"Clean surface"},
+{"type":"select","id":"position","label":"Image focus","default":"transform:scale(1);","options":[{"value":"transform:scale(1);","label":"Whole photo"},{"value":"transform:scale(1.9);transform-origin:20% 70%;","label":"Zoom left"},{"value":"transform:scale(1.9);transform-origin:50% 40%;","label":"Zoom centre"},{"value":"transform:scale(1.9);transform-origin:85% 60%;","label":"Zoom right"}]}]}],
+"presets":[{"name":"Aligned photo cards"}]}
+{% endschema %}

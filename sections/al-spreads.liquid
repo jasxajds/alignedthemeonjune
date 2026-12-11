@@ -1,0 +1,32 @@
+{{ 'aligned-home.css' | asset_url | stylesheet_tag }}
+<div class="al">
+{%- for block in section.blocks -%}
+  {%- assign p = block.settings.product -%}
+  {%- if p -%}
+  <div class="al-spread{% cycle '', ' al-spread--flip' %}" {{ block.shopify_attributes }}>
+    <a class="al-spread__img" href="{{ p.url }}">{{ p.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: p.title }}</a>
+    <div class="al-spread__txt" style="background:{{ block.settings.bg }};color:{{ block.settings.fg }}">
+      <p class="al-spread__num">{{ block.settings.number }}</p>
+      <a class="al-spread__name" href="{{ p.url }}">{{ p.title }}</a>
+      <div class="al-spread__price">{{ p.price | money }}{% if p.compare_at_price > p.price %}<s>{{ p.compare_at_price | money }}</s>{% endif %}</div>
+      {%- if p.available -%}
+      <form method="post" action="{{ routes.cart_add_url }}">
+        <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="al-pill">{{ section.settings.button_text }}</button>
+      </form>
+      {%- else -%}<span class="al-label">Sold out</span>{%- endif -%}
+    </div>
+  </div>
+  {%- endif -%}
+{%- endfor -%}
+</div>
+{% schema %}
+{"name":"Aligned numbered mats","settings":[{"type":"text","id":"button_text","label":"Button text","default":"Add to bag"}],
+"blocks":[{"type":"spread","name":"Mat","settings":[
+{"type":"product","id":"product","label":"Product"},
+{"type":"text","id":"number","label":"Number","default":"No.001"},
+{"type":"color","id":"bg","label":"Colour block","default":"#8E1F24"},
+{"type":"color","id":"fg","label":"Text colour","default":"#F7F6F4"}]}],
+"presets":[{"name":"Aligned numbered mats"}]}
+{% endschema %}

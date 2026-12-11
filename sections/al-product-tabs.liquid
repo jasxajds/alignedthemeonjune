@@ -1,0 +1,37 @@
+{{ 'aligned-home.css' | asset_url | stylesheet_tag }}
+<div class="al al-tabs" id="al-tabs-{{ section.id }}">
+  <div class="al-tabs__bar">
+    <div class="al-tabs__btns al-label" role="tablist">
+      {%- for block in section.blocks -%}<button type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-tab="{{ forloop.index0 }}" {{ block.shopify_attributes }}>{{ block.settings.label | default: block.settings.collection.title }}</button>{%- endfor -%}
+    </div>
+    <a class="al-label al-tabs__all" href="{{ routes.all_products_collection_url }}">View all →</a>
+  </div>
+  {%- for block in section.blocks -%}
+  <div class="al-grid" role="tabpanel" data-panel="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>
+    {%- for p in block.settings.collection.products limit: 4 -%}
+    <a class="al-prod" href="{{ p.url }}">
+      <div class="al-prod__box">
+        {%- assign badge = '' -%}{%- for t in p.tags -%}{%- assign tl = t | downcase -%}{%- if tl == 'new' or tl == 'bestseller' or tl == 'restocked' -%}{%- assign badge = t -%}{%- endif -%}{%- endfor -%}
+        {%- if badge != '' -%}<span class="al-prod__badge">{{ badge }}</span>{%- endif -%}
+        {{ p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: p.title }}
+      </div>
+      <p class="al-prod__t">{{ p.title }}</p>
+      <div class="al-prod__p">{{ p.price | money_without_trailing_zeros }}{% if p.compare_at_price > p.price %}<s>{{ p.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</div>
+    </a>
+    {%- endfor -%}
+  </div>
+  {%- endfor -%}
+</div>
+<script>
+(function(){var r=document.getElementById('al-tabs-{{ section.id }}');if(!r)return;
+r.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){var i=b.dataset.tab;
+r.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+r.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==i})})})})();
+</script>
+{% schema %}
+{"name":"Aligned product tabs","max_blocks":4,
+"blocks":[{"type":"tab","name":"Tab","settings":[
+{"type":"collection","id":"collection","label":"Collection"},
+{"type":"text","id":"label","label":"Tab name"}]}],
+"presets":[{"name":"Aligned product tabs"}]}
+{% endschema %}
