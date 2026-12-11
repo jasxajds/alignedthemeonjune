@@ -12,7 +12,8 @@
     "al_hero": {
       "type": "al-hero",
       "settings": {
-        "image": "shopify://shop_images/After.png",
+        "video": "shopify://files/videos/aligned-hero.mp4",
+        "video_url": "",
         "tag": "",
         "line_1": "move",
         "line_2": "with",
@@ -23,17 +24,14 @@
     },
     "al_spreads": {
       "type": "al-spreads",
-      "settings": {
-        "button_text": "Add to bag"
-      },
       "blocks": {
         "s1": {
           "type": "spread",
           "settings": {
             "product": "the-femme-fatale",
             "number": "No.001",
-            "bg": "#8E1F24",
-            "fg": "#F7F6F4"
+            "bg": "#8e1f24",
+            "fg": "#f7f6f4"
           }
         },
         "s2": {
@@ -41,7 +39,7 @@
           "settings": {
             "product": "the-mocha-muse",
             "number": "No.002",
-            "bg": "#A3857A",
+            "bg": "#a3857a",
             "fg": "#171313"
           }
         },
@@ -50,8 +48,8 @@
           "settings": {
             "product": "the-earthy-soul",
             "number": "No.003",
-            "bg": "#5E624E",
-            "fg": "#F7F6F4"
+            "bg": "#5e624e",
+            "fg": "#f7f6f4"
           }
         },
         "s4": {
@@ -59,8 +57,8 @@
           "settings": {
             "product": "the-boss-girl",
             "number": "No.004",
-            "bg": "#1C1A1A",
-            "fg": "#F7F6F4"
+            "bg": "#1c1a1a",
+            "fg": "#f7f6f4"
           }
         },
         "s5": {
@@ -68,7 +66,7 @@
           "settings": {
             "product": "the-barbie-girl",
             "number": "No.005",
-            "bg": "#E7A3B8",
+            "bg": "#e7a3b8",
             "fg": "#171313"
           }
         },
@@ -77,7 +75,7 @@
           "settings": {
             "product": "the-ocean-babe",
             "number": "No.006",
-            "bg": "#8FB7DA",
+            "bg": "#8fb7da",
             "fg": "#171313"
           }
         },
@@ -86,7 +84,7 @@
           "settings": {
             "product": "the-trendsetter",
             "number": "No.007",
-            "bg": "#E4DED4",
+            "bg": "#e4ded4",
             "fg": "#171313"
           }
         },
@@ -95,8 +93,8 @@
           "settings": {
             "product": "the-lebanese-girl",
             "number": "No.008",
-            "bg": "#2F6E5E",
-            "fg": "#F7F6F4"
+            "bg": "#2f6e5e",
+            "fg": "#f7f6f4"
           }
         }
       },
@@ -109,7 +107,10 @@
         "s6",
         "s7",
         "s8"
-      ]
+      ],
+      "settings": {
+        "button_text": "Add to bag"
+      }
     },
     "al_slogan": {
       "type": "al-slogan",
@@ -118,38 +119,42 @@
         "part_2": "YOUR pace."
       }
     },
+    "al_reviews": {
+      "type": "al-reviews",
+      "settings": {
+        "heading": "what she said.",
+        "limit": 12,
+        "per_mat": 2
+      }
+    },
     "al_cols": {
       "type": "al-collections",
-      "settings": {
-        "heading": "Shop the collections",
-        "link_text": "Shop now"
-      },
       "blocks": {
         "k1": {
           "type": "collection",
           "settings": {
             "collection": "the-basics-1",
+            "show_mats": true,
             "image": "shopify://shop_images/plain_colors1767027845.webp",
-            "title": "The Basics",
-            "show_mats": true
+            "title": "The Basics"
           }
         },
         "k2": {
           "type": "collection",
           "settings": {
             "collection": "volume-1",
+            "show_mats": true,
             "image": "shopify://shop_images/patterns1767027848.webp",
-            "title": "Volume 1",
-            "show_mats": true
+            "title": "Volume 1"
           }
         },
         "k3": {
           "type": "collection",
           "settings": {
             "collection": "limited-edition",
+            "show_mats": true,
             "image": "shopify://shop_images/lebanese1767027851.webp",
-            "title": "Limited Edition",
-            "show_mats": true
+            "title": "Limited Edition"
           }
         }
       },
@@ -157,7 +162,11 @@
         "k1",
         "k2",
         "k3"
-      ]
+      ],
+      "settings": {
+        "heading": "Shop the collections",
+        "link_text": "Shop now"
+      }
     },
     "al_news": {
       "type": "al-newsletter",
@@ -166,13 +175,6 @@
         "text": "New colours, limited drops and studio pop-ups. First to know, always.",
         "button_text": "Join the list",
         "success": "You're on the list."
-      }
-    },
-    "al_reviews": {
-      "type": "al-reviews",
-      "settings": {
-        "heading": "what she said.",
-        "limit": 12
       }
     }
   },
